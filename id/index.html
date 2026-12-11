@@ -195,16 +195,19 @@
         <source src="../assets/video/safini-demo-en.mp4" type="video/mp4" />
       </video>
       <button class="demo-play" type="button" aria-label="Putar video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg></button>
-      <button class="demo-sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="off">Dengan suara</span><span class="on">Tanpa suara</span></button>
+      <div class="demo-controls">
+        <button class="demo-toggle" type="button" aria-label="Jeda" data-pause="Jeda" data-play="Putar video"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        <button class="demo-sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span class="off">Dengan suara</span><span class="on">Tanpa suara</span></button>
+      </div>
     </div>
     <ul class="demo-chapters">
-      <li><button type="button" data-at="6">Jeda</button></li>
-      <li><button type="button" data-at="10.67">Tugas</button></li>
-      <li><button type="button" data-at="15.33">Persetujuan</button></li>
-      <li><button type="button" data-at="20">Koin → menit</button></li>
-      <li><button type="button" data-at="24.67">Batas</button></li>
-      <li><button type="button" data-at="29.33">Peta</button></li>
-      <li><button type="button" data-at="34">Fini</button></li>
+      <li><button type="button" data-at="0">Dari awal</button></li>
+      <li><button type="button" data-at="11.1">Tugas</button></li>
+      <li><button type="button" data-at="15.8">Persetujuan</button></li>
+      <li><button type="button" data-at="20.4">Koin → menit</button></li>
+      <li><button type="button" data-at="25.1">Batas</button></li>
+      <li><button type="button" data-at="29.8">Peta</button></li>
+      <li><button type="button" data-at="34.4">Fini</button></li>
     </ul>
   </div>
 </section>
