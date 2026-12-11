@@ -105,6 +105,9 @@
   var video = stage.querySelector('video');
   var play = stage.querySelector('.demo-play');
   var sound = stage.querySelector('.demo-sound');
+  var toggle = stage.querySelector('.demo-toggle');
+  // Once the visitor pauses, scrolling never restarts it on its own.
+  var userPaused = false;
   var chapters = Array.prototype.slice.call(document.querySelectorAll('.demo-chapters button'));
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var started = false;
@@ -114,21 +117,29 @@
     var p = video.play();
     if (p && p.catch) p.catch(function () { started = false; });
   }
-  video.addEventListener('play', function () { stage.classList.add('is-playing'); });
-  video.addEventListener('pause', function () { stage.classList.remove('is-playing'); });
-  play.addEventListener('click', start);
+  function label() {
+    toggle.setAttribute('aria-label', toggle.getAttribute(video.paused ? 'data-play' : 'data-pause'));
+  }
+  video.addEventListener('play', function () { stage.classList.add('is-playing'); label(); });
+  video.addEventListener('pause', function () { stage.classList.remove('is-playing'); label(); });
+  play.addEventListener('click', function () { userPaused = false; start(); });
+  function flip() {
+    if (video.paused) { userPaused = false; start(); } else { userPaused = true; video.pause(); }
+  }
+  toggle.addEventListener('click', flip);
+  video.addEventListener('click', flip);
 
   sound.addEventListener('click', function () {
     video.muted = !video.muted;
     stage.classList.toggle('has-sound', !video.muted);
     sound.setAttribute('aria-pressed', String(!video.muted));
-    if (video.paused) start();
+    if (video.paused) { userPaused = false; start(); }
   });
 
   chapters.forEach(function (btn) {
     btn.addEventListener('click', function () {
       video.currentTime = parseFloat(btn.getAttribute('data-at')) || 0;
-      if (video.paused) start();
+      if (video.paused) { userPaused = false; start(); }
     });
   });
   video.addEventListener('timeupdate', function () {
@@ -146,7 +157,7 @@
   new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (e.isIntersecting && e.intersectionRatio > 0.5) {
-        if (video.paused) start();
+        if (video.paused && !userPaused) start();
       } else if (!video.paused) {
         video.pause();
       }
