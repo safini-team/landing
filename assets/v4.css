@@ -898,3 +898,59 @@ footer ul a:hover { color: var(--pine); }
   color: rgba(255, 255, 255, 0.78);
 }
 .cta-card .newsletter .joinform { margin: 0 auto; }
+
+/* ============ DEMO VIDEO ============ */
+/* 43 s product tour right under the hero. Plays muted when scrolled into view. */
+.demo { padding: 84px 0 64px; background: var(--paper); }
+.demo-intro { max-width: 680px; margin: 0 auto 36px; text-align: center; }
+.demo-intro .h2 { margin-bottom: 12px; }
+.demo-stage {
+  position: relative; max-width: 1060px; margin: 0 auto;
+  border-radius: 28px; overflow: hidden; background: var(--pine-deep);
+  box-shadow: 0 40px 80px -30px rgba(12, 35, 28, 0.45), 0 0 0 1px var(--line);
+  aspect-ratio: 16 / 9;
+}
+.demo-stage video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.demo-play, .demo-sound {
+  position: absolute; border: 0; cursor: pointer; font: inherit;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--ink); background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(12, 35, 28, 0.25);
+  transition: transform .2s ease, opacity .2s ease;
+}
+.demo-play { inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; }
+.demo-play svg { width: 30px; height: 30px; margin-left: 4px; }
+.demo-play:hover, .demo-sound:hover { transform: scale(1.05); }
+.demo-stage.is-playing .demo-play { opacity: 0; pointer-events: none; }
+.demo-sound {
+  right: 16px; bottom: 16px; height: 40px; padding: 0 14px 0 12px; border-radius: 20px;
+  font-size: 13px; font-weight: 700;
+}
+.demo-sound svg { width: 18px; height: 18px; }
+.demo-sound .on { display: none; }
+.demo-stage.has-sound .demo-sound .on { display: inline; }
+.demo-stage.has-sound .demo-sound .off { display: none; }
+.demo-chapters {
+  list-style: none; padding: 0; margin: 22px auto 0; max-width: 1060px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+}
+.demo-chapters button {
+  position: relative; overflow: hidden; cursor: pointer; font: inherit;
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  padding: 9px 16px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.demo-chapters button::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px;
+  width: var(--p, 0%); background: var(--coin);
+}
+.demo-chapters button[aria-current="true"] { border-color: var(--pine); color: var(--pine); }
+@media (max-width: 600px) {
+  .demo { padding: 56px 0 44px; }
+  .demo-stage { border-radius: 18px; }
+  .demo-play { width: 64px; height: 64px; }
+  .demo-sound { right: 10px; bottom: 10px; height: 34px; }
+  .demo-sound span { display: none !important; }
+  .demo-chapters { gap: 6px; }
+  .demo-chapters button { font-size: 12.5px; padding: 7px 12px; }
+}

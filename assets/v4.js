@@ -95,3 +95,61 @@
     });
   });
 })();
+
+/* Demo video: plays muted once it is on screen, pauses when it leaves.
+   Chapters seek; with reduced motion it waits for the play button. */
+(function () {
+  'use strict';
+  var stage = document.querySelector('.demo-stage');
+  if (!stage) return;
+  var video = stage.querySelector('video');
+  var play = stage.querySelector('.demo-play');
+  var sound = stage.querySelector('.demo-sound');
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.demo-chapters button'));
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var started = false;
+
+  function start() {
+    started = true;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { started = false; });
+  }
+  video.addEventListener('play', function () { stage.classList.add('is-playing'); });
+  video.addEventListener('pause', function () { stage.classList.remove('is-playing'); });
+  play.addEventListener('click', start);
+
+  sound.addEventListener('click', function () {
+    video.muted = !video.muted;
+    stage.classList.toggle('has-sound', !video.muted);
+    sound.setAttribute('aria-pressed', String(!video.muted));
+    if (video.paused) start();
+  });
+
+  chapters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      video.currentTime = parseFloat(btn.getAttribute('data-at')) || 0;
+      if (video.paused) start();
+    });
+  });
+  video.addEventListener('timeupdate', function () {
+    var t = video.currentTime;
+    chapters.forEach(function (btn, i) {
+      var from = parseFloat(btn.getAttribute('data-at'));
+      var to = i + 1 < chapters.length ? parseFloat(chapters[i + 1].getAttribute('data-at')) : video.duration - 4.4;
+      var on = t >= from && t < to;
+      btn.setAttribute('aria-current', on ? 'true' : 'false');
+      btn.style.setProperty('--p', on ? Math.min(100, ((t - from) / (to - from)) * 100) + '%' : t >= to ? '100%' : '0%');
+    });
+  });
+
+  if (calm || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && e.intersectionRatio > 0.5) {
+        if (video.paused) start();
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, { threshold: [0, 0.5, 1] }).observe(stage);
+})();
