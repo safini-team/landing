@@ -44,6 +44,12 @@ body {
   overflow-x: hidden;
 }
 
+/* No blue tap flash anywhere on phones; keyboard focus still shows a ring. */
+html { -webkit-tap-highlight-color: transparent; }
+* { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea, summary, video, [tabindex]):focus:not(:focus-visible) { outline: none; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+
 ::selection { background: var(--pine-tint); color: var(--ink); }
 
 a { color: var(--pine); text-decoration: none; }
@@ -922,14 +928,7 @@ footer ul a:hover { color: var(--pine); }
 .demo-play svg { width: 30px; height: 30px; margin-left: 4px; }
 .demo-play:hover, .demo-sound:hover, .demo-toggle:hover { transform: scale(1.05); }
 .demo-stage video { cursor: pointer; }
-/* No blue tap flash on phones; keyboard focus still shows a ring. */
-.demo-stage, .demo-stage video, .demo-stage button, .demo-chapters button {
-  -webkit-tap-highlight-color: transparent;
-}
-.demo-stage button:focus:not(:focus-visible),
-.demo-chapters button:focus:not(:focus-visible) { outline: none; }
-.demo-stage button:focus-visible,
-.demo-chapters button:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+
 .demo-controls { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
 .demo-toggle { width: 40px; height: 40px; border-radius: 20px; }
 .demo-toggle svg { width: 18px; height: 18px; }

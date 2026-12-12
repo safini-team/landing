@@ -14,6 +14,10 @@
   <link rel="apple-touch-icon" href="/assets/ios/app-icon.png" />
   <link rel="canonical" href="https://safini.fun/ios" />
   <style>
+/* No blue tap flash anywhere on phones; keyboard focus still shows a ring. */
+html, * { -webkit-tap-highlight-color: transparent; }
+:where(a, button, input, select, textarea, summary, video, [tabindex]):focus:not(:focus-visible) { outline: none; }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
